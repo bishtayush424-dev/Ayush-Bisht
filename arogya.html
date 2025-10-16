@@ -1,0 +1,3103 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arogyamitra | Digital Health for Migrant Workers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #f9a826;
+            --accent: #f3722c;
+            --light: #f8f9fa;
+            --dark: #212529;
+            
+            /* Light theme variables */
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #334155;
+            --text-secondary: #64748b;
+            --text-tertiary: #94a3b8;
+            --border-color: #e2e8f0;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+        }
+        
+        .dark-theme {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border-color: #475569;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            padding-top: 80px;
+        }
+        
+        /* Kerala-themed backgrounds */
+        .kerala-bg-1 {
+            background-image: url('https://images.unsplash.com/photo-1580610457165-0a8c5b2dce78?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .kerala-bg-2 {
+            background-image: url('https://images.unsplash.com/photo-1580519542036-c47de6196ba5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .kerala-bg-3 {
+            background-image: url('https://images.unsplash.com/photo-1598255127731-1c482e51476a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .kerala-bg-4 {
+            background-image: url('https://images.unsplash.com/photo-1593696141132-8d106b629dfe?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .kerala-bg-5 {
+            background-image: url('https://images.unsplash.com/photo-1590649880752-339c4d2ec2b9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .kerala-bg-6 {
+            background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modern-input {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+            transition: all 0.3s;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .modern-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .btn-modern {
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .health-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(67, 97, 238, 0.25);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(249, 168, 38, 0.25);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(67, 97, 238, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        #auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .feature-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px var(--shadow-color);
+        }
+        
+        .team-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px var(--shadow-color);
+        }
+        
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Dashboard styles */
+        .dashboard-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid var(--border-color);
+        }
+        
+        /* Notification toast */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.success {
+            background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+        }
+        
+        .toast.error {
+            background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+        }
+        
+        .toast.info {
+            background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+        }
+        
+        /* Simple Login Page Styles */
+        #simple-login-page {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;
+            display: none;
+        }
+        
+        .simple-login-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        /* Enhanced card styles */
+        .enhanced-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: all 0.3s ease;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .enhanced-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+        
+        .team-imgs {
+            height: 100px;
+            width: 100px;
+            border-radius: 100%;
+            align-items: center;
+            justify-content: center;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Footer contrast fix */
+        .footer-contrast {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #e2e8f0;
+        }
+        
+        .footer-contrast a {
+            color: #e2e8f0;
+        }
+        
+        .footer-contrast a:hover {
+            color: white;
+        }
+        
+        /* New dashboard styles */
+        .dashboard-nav {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid var(--border-color);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        .dashboard-card h3 {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--bg-tertiary);
+        }
+        
+        .profile-form input, .profile-form select, .profile-form textarea {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            width: 100%;
+            transition: all 0.3s;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .profile-form input:focus, .profile-form select:focus, .profile-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .profile-form label {
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .form-section-title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-section-title i {
+            margin-right: 0.5rem;
+        }
+        
+        .nav-pill {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-pill.active, .nav-pill:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .file-upload input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-upload-label {
+            display: inline-block;
+            padding: 10px 15px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload-label:hover {
+            background: var(--border-color);
+        }
+        
+        /* Mobile menu fix */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        #mobile-menu.open {
+            max-height: 300px;
+        }
+        
+        /* New dynamic elements */
+        
+        /* Image slider */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+        }
+        
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.3);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .slider-arrow:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .slider-arrow.prev {
+            left: 20px;
+        }
+        
+        .slider-arrow.next {
+            right: 20px;
+        }
+        
+        /* Counter animation */
+        .counter {
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .counter-container {
+            text-align: center;
+        }
+        
+        .counter-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+        
+        /* Testimonial slider */
+        .testimonial-slider {
+            position: relative;
+            padding: 2rem 0;
+            min-height: 300px;
+        }
+        
+        .testimonial {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            transition: all 0.5s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .testimonial.active {
+            opacity: 1;
+            z-index: 2;
+        }
+        
+        .testimonial-quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .testimonial-role {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 10px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* Kerala pattern overlay */
+        .kerala-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%2334361ee' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        /* Hover animations */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--shadow-color);
+        }
+        
+        /* Pulse animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Kerala-themed section dividers */
+        .section-divider {
+            height: 100px;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+            background: var(--bg-primary);
+        }
+        
+        .section-divider svg {
+            height: 100%;
+            width: 100%;
+        }
+        
+        .section-divider .shape-fill {
+            fill: #FFFFFF;
+        }
+        
+        /* Language selector */
+        .language-selector {
+            position: relative;
+            display: inline-block;
+            margin-left: 1rem;
+        }
+        
+        .language-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 0.4rem 0.8rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            padding: 0.5rem;
+            min-width: 150px;
+            display: none;
+            z-index: 100;
+            border: 1px solid var(--border-color);
+        }
+        
+        .language-dropdown.show {
+            display: block;
+        }
+        
+        .language-option {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-primary);
+        }
+        
+        .language-option:hover {
+            background: var(--bg-tertiary);
+        }
+        
+        /* Stats section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("https://images.unsplash.com/photo-1590649880752-339c4d2ec2b9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+
+        /* Admin and Professional Dashboard Styles */
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .user-table th, .user-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .user-table th {
+            background-color: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .user-table tr:hover {
+            background-color: var(--bg-tertiary);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background-color: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .status-inactive {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-view {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .btn-view:hover {
+            background-color: #bfdbfe;
+        }
+        
+        .btn-edit {
+            background-color: #fef3c7;
+            color: #d97706;
+            margin-left: 0.5rem;
+        }
+        
+        .btn-edit:hover {
+            background-color: #fde68a;
+        }
+        
+        .btn-restrict {
+            background-color: #fee2e2;
+            color: #dc2626;
+            margin-left: 0.5rem;
+        }
+        
+        .btn-restrict:hover {
+            background-color: #fecaca;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+        
+        .user-detail-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .user-detail-content {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 24px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .permission-toggle {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .toggle-label {
+            margin-left: 0.5rem;
+            font-weight: 500;
+        }
+        
+        /* Dashboard close button */
+        .dashboard-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 1.2rem;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-close:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Fix for text visibility */
+        .text-primary {
+            color: var(--primary);
+        }
+        
+        .text-secondary {
+            color: var(--secondary);
+        }
+        
+        .text-accent {
+            color: var(--accent);
+        }
+        
+        /* Ensure all text is visible */
+        .text-gray-800 {
+            color: var(--text-primary);
+        }
+        
+        .text-gray-700 {
+            color: var(--text-primary);
+        }
+        
+        .text-gray-600 {
+            color: var(--text-secondary);
+        }
+        
+        .text-gray-500 {
+            color: var(--text-tertiary);
+        }
+
+        /* Theme Toggle Styles */
+        .theme-toggle {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+            margin-left: 1rem;
+        }
+        
+        .theme-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .theme-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-tertiary);
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .theme-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .theme-slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .theme-slider:before {
+            transform: translateX(30px);
+        }
+        
+        .theme-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            color: white;
+        }
+        
+        .theme-icon.sun {
+            left: 8px;
+        }
+        
+        .theme-icon.moon {
+            right: 8px;
+        }
+        
+        /* Logout Modal */
+        #logout-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .logout-modal-content {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        .logout-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .logout-buttons button {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-confirm {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+        }
+        
+        .logout-cancel {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .logout-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+        }
+        
+        .logout-cancel:hover {
+            background: var(--border-color);
+        }
+        
+        /* Enhanced animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* Interactive elements */
+        .interactive-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px var(--shadow-color);
+        }
+        
+        /* Floating action button */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(67, 97, 238, 0.3);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(67, 97, 238, 0.4);
+        }
+        
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+        
+        /* Enhanced navigation */
+        nav {
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            background: var(--bg-secondary);
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress"></div>
+
+    <!-- Floating Action Button -->
+    <div class="fab" id="fab">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logout-modal">
+        <div class="logout-modal-content">
+            <div class="mb-4">
+                <i class="fas fa-sign-out-alt text-4xl mb-3" style="color: var(--primary);"></i>
+                <h3 class="text-xl font-bold text-gray-800">Confirm Logout</h3>
+                <p class="text-gray-600 mt-2">Are you sure you want to logout?</p>
+            </div>
+            <div class="logout-buttons">
+                <button class="logout-cancel" id="logout-cancel">Cancel</button>
+                <button class="logout-confirm" id="logout-confirm">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple Login Page (Hidden by default) -->
+    <div id="simple-login-page">
+        <div class="simple-login-card">
+            <div class="text-center mb-6">
+                <h1 class="text-4xl font-bold gradient-text mb-2">Arogyamitra</h1>
+                <p class="text-gray-600">Comprehensive Healthcare Portal</p>
+            </div>
+            <h2 id="simple-form-title" class="text-2xl font-bold text-center mb-6 text-gray-800">Secure Login</h2>
+            <form id="simple-login-form" class="space-y-4">
+                <div>
+                    <label for="simple-user-type" class="block text-gray-700 font-semibold mb-2">User Type</label>
+                    <select id="simple-user-type" name="userType" class="modern-input w-full">
+                        <option value="worker">Migrant Worker</option>
+                        <option value="health-professional">Health Professional</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="simple-username" class="block text-gray-700 font-semibold mb-2">Username/Email</label>
+                    <input type="text" id="simple-username" name="username" class="modern-input w-full" required>
+                </div>
+                <div>
+                    <label for="simple-password" class="block text-gray-700 font-semibold mb-2">Password</label>
+                    <input type="password" id="simple-password" name="password" class="modern-input w-full" required>
+                </div>
+                <button type="submit" class="w-full btn-primary text-white font-bold py-3 rounded-lg flex items-center justify-center btn-modern">
+                    <span id="simple-login-text">Login</span>
+                    <div id="simple-login-loader" class="loader ml-2 hidden"></div>
+                </button>
+            </form>
+            <div class="text-center mt-4">
+                <p class="text-sm text-gray-600">Don't have an account? 
+                    <button id="simple-register-btn" class="text-primary hover:underline font-semibold">Register Here</button>
+                </p>
+            </div>
+            <div class="text-center mt-6">
+                <button id="back-to-landing" class="text-sm text-gray-500 hover:text-primary">← Back to Landing Page</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <div class="flex items-center">
+            <i id="toast-icon" class="fas fa-check-circle mr-2"></i>
+            <span id="toast-message">Operation completed successfully</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="#" class="text-2xl font-bold gradient-text">Arogyamitra</a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link text-gray-700 hover:text-primary font-medium">Home</a>
+                <a href="#features" class="nav-link text-gray-700 hover:text-primary font-medium">Features</a>
+                <a href="#services" class="nav-link text-gray-700 hover:text-primary font-medium">Services</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-primary font-medium">About</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-primary font-medium">Contact</a>
+                
+                <!-- Theme Toggle -->
+                <div class="flex items-center">
+                    <label class="theme-toggle">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="theme-slider"></span>
+                        <span class="theme-icon sun"><i class="fas fa-sun"></i></span>
+                        <span class="theme-icon moon"><i class="fas fa-moon"></i></span>
+                    </label>
+                </div>
+                
+                <div class="language-selector">
+                    <div class="language-btn">
+                        <i class="fas fa-globe"></i>
+                        <span>EN</span>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </div>
+                    <div class="language-dropdown">
+                        <div class="language-option">English</div>
+                        <div class="language-option">Malayalam</div>
+                        <div class="language-option">Hindi</div>
+                        <div class="language-option">Tamil</div>
+                    </div>
+                </div>
+                
+                <button id="login-btn" class="btn-primary text-white font-medium px-6 py-2 rounded-full">Login</button>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden flex items-center">
+                <!-- Theme Toggle for Mobile -->
+                <label class="theme-toggle mr-4">
+                    <input type="checkbox" id="theme-toggle-mobile">
+                    <span class="theme-slider"></span>
+                    <span class="theme-icon sun"><i class="fas fa-sun"></i></span>
+                    <span class="theme-icon moon"><i class="fas fa-moon"></i></span>
+                </label>
+                
+                <button id="mobile-menu-btn" class="text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-200 px-4 py-3">
+            <a href="#home" class="block py-2 text-gray-700 hover:text-primary font-medium">Home</a>
+            <a href="#features" class="block py-2 text-gray-700 hover:text-primary font-medium">Features</a>
+            <a href="#services" class="block py-2 text-gray-700 hover:text-primary font-medium">Services</a>
+            <a href="#about" class="block py-2 text-gray-700 hover:text-primary font-medium">About</a>
+            <a href="#contact" class="block py-2 text-gray-700 hover:text-primary font-medium">Contact</a>
+            
+            <div class="pt-2">
+                <button id="mobile-login-btn" class="w-full btn-primary text-white font-medium px-6 py-2 rounded-full">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Rest of the HTML content remains the same as in the original file -->
+    <!-- Hero Section -->
+    <section id="home" class="hero min-h-screen flex items-center pt-20 pb-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 mb-12 lg:mb-0" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">Digital Healthcare for <span class="text-secondary">Migrant Workers</span></h1>
+                    <p class="text-xl text-gray-200 mb-8">A comprehensive digital health platform connecting Kerala's migrant workers with healthcare services, medical history tracking, and multi-language support.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="btn-primary text-white font-semibold px-8 py-4 rounded-full text-lg interactive-card">Get Started</button>
+                        <button class="glass text-white font-semibold px-8 py-4 rounded-full text-lg interactive-card">Learn More</button>
+                    </div>
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <div class="relative">
+                        <div class="floating">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Healthcare App" class="rounded-2xl shadow-2xl">
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl">
+                            <div class="flex items-center">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                    <i class="fas fa-heartbeat text-primary text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">Health Records</p>
+                                    <p class="font-bold">100% Digital</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl">
+                            <div class="flex items-center">
+                                <div class="bg-secondary bg-opacity-10 p-3 rounded-full mr-4">
+                                    <i class="fas fa-language text-secondary text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">Multi-language</p>
+                                    <p class="font-bold">Support</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section text-white relative">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="counter-container" data-aos="fade-up" data-aos-delay="100">
+                    <div class="counter" data-target="5000">0</div>
+                    <div class="counter-label">Registered Users</div>
+                </div>
+                <div class="counter-container" data-aos="fade-up" data-aos-delay="200">
+                    <div class="counter" data-target="250">0</div>
+                    <div class="counter-label">Health Professionals</div>
+                </div>
+                <div class="counter-container" data-aos="fade-up" data-aos-delay="300">
+                    <div class="counter" data-target="10000">0</div>
+                    <div class="counter-label">Health Records</div>
+                </div>
+                <div class="counter-container" data-aos="fade-up" data-aos-delay="400">
+                    <div class="counter" data-target="95">0</div>
+                    <div class="counter-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Key Features</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Designed specifically for migrant workers in Kerala, our platform offers comprehensive healthcare solutions</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card interactive-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="health-icon mb-4">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Digital Health ID</h3>
+                    <p class="text-gray-600">Unique digital health identity for every migrant worker with secure access to medical records.</p>
+                </div>
+                
+                <div class="feature-card interactive-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="health-icon mb-4">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Multi-language Support</h3>
+                    <p class="text-gray-600">Access healthcare services in multiple languages including Malayalam, Hindi, Tamil, and English.</p>
+                </div>
+                
+                <div class="feature-card interactive-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="health-icon mb-4">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Digital Health Records</h3>
+                    <p class="text-gray-600">Maintain complete digital health records accessible anytime, anywhere with proper authorization.</p>
+                </div>
+                
+                <div class="feature-card interactive-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="health-icon mb-4">
+                        <i class="fas fa-hospital-user"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Telemedicine</h3>
+                    <p class="text-gray-600">Consult with healthcare professionals remotely through secure video and audio consultations.</p>
+                </div>
+                
+                <div class="feature-card interactive-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="health-icon mb-4">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">E-Prescriptions</h3>
+                    <p class="text-gray-600">Doctors can issue digital prescriptions that can be accessed by patients and pharmacies.</p>
+                </div>
+                
+                <div class="feature-card interactive-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="health-icon mb-4">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Health Reminders</h3>
+                    <p class="text-gray-600">Get reminders for medication, follow-up appointments, and preventive health checkups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive healthcare services tailored for the migrant worker community in Kerala</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <div class="mb-8">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i class="fas fa-user-md text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Doctor Consultations</h3>
+                                <p class="text-gray-600">Connect with qualified doctors for in-person or virtual consultations based on your healthcare needs.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i class="fas fa-ambulance text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Emergency Services</h3>
+                                <p class="text-gray-600">Quick access to emergency healthcare services with your medical history readily available for providers.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <div class="flex items-start mb-4">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                <i class="fas fa-pills text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Pharmacy Access</h3>
+                                <p class="text-gray-600">Find nearby pharmacies and get your medications delivered with e-prescription support.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="bg-white rounded-2xl shadow-xl overflow-hidden enhanced-card interactive-card">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Healthcare Services" class="w-full h-64 object-cover">
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">Comprehensive Care</h3>
+                            <p class="text-gray-600 mb-6">Our platform integrates all aspects of healthcare from prevention to treatment, designed specifically for migrant workers who often face barriers in accessing healthcare services.</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary mr-2"></i>
+                                    <span>Multi-language health education materials</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary mr-2"></i>
+                                    <span>Cultural competency training for providers</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary mr-2"></i>
+                                    <span>Affordable healthcare options</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-primary mr-2"></i>
+                                    <span>Community health worker support</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">How It Works</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Simple steps to access healthcare services through our platform</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-primary bg-opacity-10 rounded-full mb-6">
+                        <span class="text-4xl font-bold text-primary">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Register & Create Profile</h3>
+                    <p class="text-gray-600">Sign up and create your digital health profile with basic information and health details.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-primary bg-opacity-10 rounded-full mb-6">
+                        <span class="text-4xl font-bold text-primary">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Access Services</h3>
+                    <p class="text-gray-600">Book appointments, consult doctors, access your health records, or order medications.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="inline-flex items-center justify-center w-24 h-24 bg-primary bg-opacity-10 rounded-full mb-6">
+                        <span class="text-4xl font-bold text-primary">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Manage Health</h3>
+                    <p class="text-gray-600">Keep track of your health journey with digital records, reminders, and follow-up care.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="400">
+                <button class="btn-primary text-white font-semibold px-8 py-4 rounded-full text-lg pulse interactive-card">Get Started Today</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">What Our Users Say</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Hear from migrant workers and healthcare providers using our platform</p>
+            </div>
+            
+            <div class="testimonial-slider relative">
+                <div class="testimonial active">
+                    <div class="testimonial-quote">
+                        "Arogyamitra has made it so easy for me to access healthcare in Kerala. As a migrant worker from West Bengal, I used to struggle with language barriers, but now I can get treatment in my own language."
+                    </div>
+                    <div class="testimonial-author">Rajesh Kumar</div>
+                    <div class="testimonial-role">Construction Worker from West Bengal</div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-quote">
+                        "The digital health records feature has transformed how I provide care to migrant workers. I can now access their medical history instantly, which helps me make better treatment decisions."
+                    </div>
+                    <div class="testimonial-author">Dr. Priya Nair</div>
+                    <div class="testimonial-role">General Physician, Kochi</div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-quote">
+                        "Keeping track of my workers' health has never been easier. The platform helps me ensure my employees get the healthcare they need, which ultimately benefits our productivity and workplace safety."
+                    </div>
+                    <div class="testimonial-author">Thomas Mathew</div>
+                    <div class="testimonial-role">Construction Site Manager, Trivandrum</div>
+                </div>
+                
+                <div class="testimonial-nav">
+                    <div class="testimonial-dot active" data-index="0"></div>
+                    <div class="testimonial-dot" data-index="1"></div>
+                    <div class="testimonial-dot" data-index="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">About Arogyamitra</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Bridging healthcare gaps for migrant workers in Kerala</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Our Mission</h3>
+                    <p class="text-gray-600 mb-6">Arogyamitra was created to address the unique healthcare challenges faced by migrant workers in Kerala. With over 3 million migrant workers contributing to Kerala's economy, many face barriers in accessing quality healthcare due to language differences, lack of medical history documentation, and unfamiliarity with the local healthcare system.</p>
+                    <p class="text-gray-600 mb-8">Our mission is to leverage technology to create a seamless, accessible, and culturally-sensitive healthcare experience for migrant workers, ensuring they receive the quality care they deserve.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-3">Our Vision</h4>
+                            <p class="text-gray-600">To create an inclusive healthcare ecosystem where no one is left behind due to language or cultural barriers.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-3">Our Values</h4>
+                            <p class="text-gray-600">Accessibility, inclusivity, innovation, and compassion drive everything we do.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="rounded-2xl overflow-hidden enhanced-card interactive-card">
+                            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Team" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden enhanced-card interactive-card">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Healthcare" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden enhanced-card interactive-card">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Technology" class="w-full h-64 object-cover">
+                        </div>
+                        <div class="rounded-2xl overflow-hidden enhanced-card interactive-card">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Community" class="w-full h-64 object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Team</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Dedicated professionals working to improve healthcare access</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="team-card interactive-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Team Member" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Dr. Anjali Menon</h3>
+                        <p class="text-primary font-semibold mb-3">Medical Director</p>
+                        <p class="text-gray-600">With over 15 years of experience in public health, Dr. Menon leads our medical initiatives.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card interactive-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Team Member" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Rahul Sharma</h3>
+                        <p class="text-primary font-semibold mb-3">Technology Lead</p>
+                        <p class="text-gray-600">Rahul brings his expertise in health tech to build robust and scalable solutions.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card interactive-card" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Team Member" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Priya Singh</h3>
+                        <p class="text-primary font-semibold mb-3">Community Outreach</p>
+                        <p class="text-gray-600">Priya works directly with migrant communities to understand their healthcare needs.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card interactive-card" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Team Member" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Vikram Nair</h3>
+                        <p class="text-primary font-semibold mb-3">Product Manager</p>
+                        <p class="text-gray-600">Vikram ensures our platform meets the needs of both healthcare providers and patients.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Contact Us</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Get in touch with us for more information or support</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                            <input type="text" id="name" name="name" class="modern-input w-full" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                            <input type="email" id="email" name="email" class="modern-input w-full" required>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-gray-700 font-semibold mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" class="modern-input w-full" required>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" class="modern-input w-full" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary text-white font-semibold px-8 py-4 rounded-full text-lg w-full interactive-card">Send Message</button>
+                    </form>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="bg-gray-50 rounded-2xl p-8 h-full">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-1">Address</h4>
+                                    <p class="text-gray-600">Health Tech Hub, Technopark, Trivandrum, Kerala 695581</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-1">Phone</h4>
+                                    <p class="text-gray-600">+91 471 1234567</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-1">Email</h4>
+                                    <p class="text-gray-600">info@arogyamitra.org</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold text-gray-800 mb-1">Working Hours</h4>
+                                    <p class="text-gray-600">Monday - Saturday: 9AM - 6PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-gray-200 p-3 rounded-full text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="bg-gray-200 p-3 rounded-full text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="bg-gray-200 p-3 rounded-full text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="bg-gray-200 p-3 rounded-full text-gray-700 hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-contrast py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-6">Arogyamitra</h3>
+                    <p class="text-gray-300 mb-6">Digital healthcare platform for migrant workers in Kerala, providing accessible and comprehensive health services.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="#features" class="text-gray-300 hover:text-white">Features</a></li>
+                        <li><a href="#services" class="text-gray-300 hover:text-white">Services</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white">About</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-6">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Digital Health ID</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Telemedicine</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">E-Prescriptions</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Health Records</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Multi-language Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-6">Newsletter</h3>
+                    <p class="text-gray-300 mb-4">Subscribe to our newsletter to get updates on our services.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg focus:outline-none w-full">
+                        <button type="submit" class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-r-lg">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2023 Arogyamitra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dashboard Templates (Hidden by default) -->
+    
+    <!-- Migrant Worker Dashboard -->
+    <div id="migrant-dashboard" class="hidden fixed inset-0 bg-gray-100 z-50 overflow-y-auto">
+        <button class="dashboard-close" id="migrant-dashboard-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="min-h-screen">
+            <!-- Dashboard Header -->
+            <header class="bg-white shadow">
+                <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                    <div class="flex items-center">
+                        <h1 class="text-2xl font-bold gradient-text">Arogyamitra</h1>
+                        <span class="ml-4 bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-sm font-medium">Migrant Worker Dashboard</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <!-- Theme Toggle in Dashboard -->
+                        <div class="flex items-center">
+                            <label class="theme-toggle">
+                                <input type="checkbox" id="theme-toggle-dashboard">
+                                <span class="theme-slider"></span>
+                                <span class="theme-icon sun"><i class="fas fa-sun"></i></span>
+                                <span class="theme-icon moon"><i class="fas fa-moon"></i></span>
+                            </label>
+                        </div>
+                        
+                        <div class="relative">
+                            <button class="flex items-center space-x-2 bg-gray-100 rounded-full px-4 py-2">
+                                <i class="fas fa-bell text-gray-600"></i>
+                                <span class="bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">3</span>
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <button id="user-menu-btn" class="flex items-center space-x-2">
+                                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">JD</div>
+                                <span class="font-medium">John Doe</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div id="user-menu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden">
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Settings</a>
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 logout-option">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="container mx-auto px-4 py-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Welcome Card -->
+                        <div class="dashboard-card">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-2">Welcome back, John!</h2>
+                            <p class="text-gray-600 mb-4">Here's your health summary for today.</p>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold text-blue-600">2</div>
+                                    <div class="text-sm text-blue-800">Upcoming Appointments</div>
+                                </div>
+                                <div class="bg-green-50 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold text-green-600">5</div>
+                                    <div class="text-sm text-green-800">Medications</div>
+                                </div>
+                                <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold text-yellow-600">1</div>
+                                    <div class="text-sm text-yellow-800">Test Results</div>
+                                </div>
+                                <div class="bg-purple-50 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold text-purple-600">12</div>
+                                    <div class="text-sm text-purple-800">Health Records</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Appointments -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Upcoming Appointments</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                            <i class="fas fa-user-md text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Dr. Priya Nair</h4>
+                                            <p class="text-sm text-gray-600">General Physician</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-semibold">Tomorrow, 10:00 AM</p>
+                                        <p class="text-sm text-gray-600">City Hospital, Kochi</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="bg-green-100 p-3 rounded-full mr-4">
+                                            <i class="fas fa-teeth text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Dr. Arun Kumar</h4>
+                                            <p class="text-sm text-gray-600">Dentist</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="font-semibold">Oct 15, 2:30 PM</p>
+                                        <p class="text-sm text-gray-600">Dental Care Center</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-200">
+                                View All Appointments
+                            </button>
+                        </div>
+
+                        <!-- Medical History -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Recent Medical History</h3>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Condition</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Doctor</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">Sep 28, 2023</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Fever & Cold</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Dr. Priya Nair</td>
+                                            <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Recovered</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">Aug 15, 2023</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Back Pain</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Dr. Rajesh Pillai</td>
+                                            <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">Ongoing</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">Jul 5, 2023</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Dental Checkup</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Dr. Arun Kumar</td>
+                                            <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Completed</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        <!-- Profile Summary -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Profile Summary</h3>
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">JD</div>
+                                <div>
+                                    <h4 class="font-semibold">John Doe</h4>
+                                    <p class="text-sm text-gray-600">Construction Worker</p>
+                                    <p class="text-sm text-gray-600">From: West Bengal</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Health ID:</span>
+                                    <span class="font-medium">MH2023WB001</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Blood Group:</span>
+                                    <span class="font-medium">O+</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Age:</span>
+                                    <span class="font-medium">32</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Language:</span>
+                                    <span class="font-medium">Hindi, Bengali</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-primary hover:bg-primary-dark text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                                Edit Profile
+                            </button>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Quick Actions</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="bg-blue-50 hover:bg-blue-100 text-blue-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-user-md text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Book Appointment</span>
+                                </button>
+                                <button class="bg-green-50 hover:bg-green-100 text-green-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-prescription text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Medications</span>
+                                </button>
+                                <button class="bg-purple-50 hover:bg-purple-100 text-purple-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-file-medical text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Health Records</span>
+                                </button>
+                                <button class="bg-yellow-50 hover:bg-yellow-100 text-yellow-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-ambulance text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Emergency</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Health Tips -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Health Tips</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-start">
+                                    <i class="fas fa-lightbulb text-yellow-500 mt-1 mr-2"></i>
+                                    <p class="text-sm text-gray-600">Stay hydrated by drinking at least 8 glasses of water daily.</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-lightbulb text-yellow-500 mt-1 mr-2"></i>
+                                    <p class="text-sm text-gray-600">Take regular breaks if you have a physically demanding job.</p>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-lightbulb text-yellow-500 mt-1 mr-2"></i>
+                                    <p class="text-sm text-gray-600">Wear protective gear when working at construction sites.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Health Professional Dashboard -->
+    <div id="professional-dashboard" class="hidden fixed inset-0 bg-gray-100 z-50 overflow-y-auto">
+        <button class="dashboard-close" id="professional-dashboard-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="min-h-screen">
+            <!-- Dashboard Header -->
+            <header class="bg-white shadow">
+                <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                    <div class="flex items-center">
+                        <h1 class="text-2xl font-bold gradient-text">Arogyamitra</h1>
+                        <span class="ml-4 bg-green-500 bg-opacity-10 text-green-600 px-3 py-1 rounded-full text-sm font-medium">Health Professional Dashboard</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <!-- Theme Toggle in Dashboard -->
+                        <div class="flex items-center">
+                            <label class="theme-toggle">
+                                <input type="checkbox" id="theme-toggle-dashboard-professional">
+                                <span class="theme-slider"></span>
+                                <span class="theme-icon sun"><i class="fas fa-sun"></i></span>
+                                <span class="theme-icon moon"><i class="fas fa-moon"></i></span>
+                            </label>
+                        </div>
+                        
+                        <div class="relative">
+                            <button class="flex items-center space-x-2 bg-gray-100 rounded-full px-4 py-2">
+                                <i class="fas fa-bell text-gray-600"></i>
+                                <span class="bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">5</span>
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <button id="professional-user-menu-btn" class="flex items-center space-x-2">
+                                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">PN</div>
+                                <span class="font-medium">Dr. Priya Nair</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div id="professional-user-menu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden">
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Settings</a>
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 logout-option">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="container mx-auto px-4 py-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Today's Schedule -->
+                        <div class="dashboard-card">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Today's Schedule</h2>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                            <i class="fas fa-user-injured text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Rajesh Kumar</h4>
+                                            <p class="text-sm text-gray-600">Fever & Cold • 10:00 AM</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">Start Consultation</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="bg-green-100 p-3 rounded-full mr-4">
+                                            <i class="fas fa-user-injured text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Suresh Patel</h4>
+                                            <p class="text-sm text-gray-600">Back Pain • 11:30 AM</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg text-sm">View Details</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="bg-purple-100 p-3 rounded-full mr-4">
+                                            <i class="fas fa-user-injured text-purple-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold">Anita Sharma</h4>
+                                            <p class="text-sm text-gray-600">Follow-up • 2:00 PM</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg text-sm">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Patient Records -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Recent Patient Records</h3>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Visit</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Condition</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm mr-2">RK</div>
+                                                    <div>
+                                                        <div class="font-medium">Rajesh Kumar</div>
+                                                        <div class="text-xs text-gray-500">Migrant Worker</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Sep 28, 2023</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Fever & Cold</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">View</button>
+                                                <button class="text-green-600 hover:text-green-800 text-sm font-medium ml-2">E-Prescribe</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold text-sm mr-2">SP</div>
+                                                    <div>
+                                                        <div class="font-medium">Suresh Patel</div>
+                                                        <div class="text-xs text-gray-500">Migrant Worker</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Aug 15, 2023</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Back Pain</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">View</button>
+                                                <button class="text-green-600 hover:text-green-800 text-sm font-medium ml-2">E-Prescribe</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold text-sm mr-2">AS</div>
+                                                    <div>
+                                                        <div class="font-medium">Anita Sharma</div>
+                                                        <div class="text-xs text-gray-500">Migrant Worker</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">Jul 5, 2023</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">General Checkup</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">View</button>
+                                                <button class="text-green-600 hover:text-green-800 text-sm font-medium ml-2">E-Prescribe</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        <!-- Profile Summary -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Professional Profile</h3>
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">PN</div>
+                                <div>
+                                    <h4 class="font-semibold">Dr. Priya Nair</h4>
+                                    <p class="text-sm text-gray-600">General Physician</p>
+                                    <p class="text-sm text-gray-600">City Hospital, Kochi</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">License No:</span>
+                                    <span class="font-medium">KL/MC/12345</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Specialization:</span>
+                                    <span class="font-medium">General Medicine</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Experience:</span>
+                                    <span class="font-medium">8 years</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Languages:</span>
+                                    <span class="font-medium">Malayalam, English, Hindi</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                                Edit Profile
+                            </button>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Practice Statistics</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Today's Appointments</span>
+                                    <span class="font-bold text-blue-600">3</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">This Week</span>
+                                    <span class="font-bold text-green-600">12</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">This Month</span>
+                                    <span class="font-bold text-purple-600">45</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Total Patients</span>
+                                    <span class="font-bold text-yellow-600">127</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Quick Actions</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="bg-blue-50 hover:bg-blue-100 text-blue-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-calendar-plus text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Add Slot</span>
+                                </button>
+                                <button class="bg-green-50 hover:bg-green-100 text-green-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-prescription text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">E-Prescribe</span>
+                                </button>
+                                <button class="bg-purple-50 hover:bg-purple-100 text-purple-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-file-medical text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Records</span>
+                                </button>
+                                <button class="bg-yellow-50 hover:bg-yellow-100 text-yellow-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-chart-line text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Analytics</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="hidden fixed inset-0 bg-gray-100 z-50 overflow-y-auto">
+        <button class="dashboard-close" id="admin-dashboard-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="min-h-screen">
+            <!-- Dashboard Header -->
+            <header class="bg-white shadow">
+                <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                    <div class="flex items-center">
+                        <h1 class="text-2xl font-bold gradient-text">Arogyamitra</h1>
+                        <span class="ml-4 bg-red-500 bg-opacity-10 text-red-600 px-3 py-1 rounded-full text-sm font-medium">Admin Dashboard</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <!-- Theme Toggle in Dashboard -->
+                        <div class="flex items-center">
+                            <label class="theme-toggle">
+                                <input type="checkbox" id="theme-toggle-dashboard-admin">
+                                <span class="theme-slider"></span>
+                                <span class="theme-icon sun"><i class="fas fa-sun"></i></span>
+                                <span class="theme-icon moon"><i class="fas fa-moon"></i></span>
+                            </label>
+                        </div>
+                        
+                        <div class="relative">
+                            <button class="flex items-center space-x-2 bg-gray-100 rounded-full px-4 py-2">
+                                <i class="fas fa-bell text-gray-600"></i>
+                                <span class="bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">7</span>
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <button id="admin-user-menu-btn" class="flex items-center space-x-2">
+                                <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">AM</div>
+                                <span class="font-medium">Admin User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div id="admin-user-menu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden">
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Settings</a>
+                                <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 logout-option">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="container mx-auto px-4 py-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- System Overview -->
+                        <div class="dashboard-card">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">System Overview</h2>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="bg-blue-50 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold text-blue-600">5,247</div>
+                                    <div class="text-sm text-blue-800">Total Users</div>
+                                </div>
+                                <div class="bg-green-50 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold text-green-600">283</div>
+                                    <div class="text-sm text-green-800">Health Professionals</div>
+                                </div>
+                                <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold text-yellow-600">12,458</div>
+                                    <div class="text-sm text-yellow-800">Health Records</div>
+                                </div>
+                                <div class="bg-purple-50 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold text-purple-600">1,847</div>
+                                    <div class="text-sm text-purple-800">Appointments This Month</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Management -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">User Management</h3>
+                            <div class="mb-4 flex justify-between items-center">
+                                <div class="relative w-64">
+                                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                                    <input type="text" placeholder="Search users..." class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center">
+                                    <i class="fas fa-plus mr-2"></i> Add User
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Active</th>
+                                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm mr-2">RK</div>
+                                                    <div>
+                                                        <div class="font-medium">Rajesh Kumar</div>
+                                                        <div class="text-xs text-gray-500">rajesh.k@email.com</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs">Migrant Worker</span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Active</span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">2 hours ago</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">View</button>
+                                                <button class="text-yellow-600 hover:text-yellow-800 text-sm font-medium ml-2">Edit</button>
+                                                <button class="text-red-600 hover:text-red-800 text-sm font-medium ml-2">Restrict</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold text-sm mr-2">PN</div>
+                                                    <div>
+                                                        <div class="font-medium">Dr. Priya Nair</div>
+                                                        <div class="text-xs text-gray-500">priya.nair@email.com</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Health Professional</span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Active</span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">1 day ago</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">View</button>
+                                                <button class="text-yellow-600 hover:text-yellow-800 text-sm font-medium ml-2">Edit</button>
+                                                <button class="text-red-600 hover:text-red-800 text-sm font-medium ml-2">Restrict</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold text-sm mr-2">AS</div>
+                                                    <div>
+                                                        <div class="font-medium">Anita Sharma</div>
+                                                        <div class="text-xs text-gray-500">anita.sharma@email.com</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full text-xs">Migrant Worker</span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <span class="px-2 py-1 bg-red-100 text-red-800 rounded-full text-xs">Inactive</span>
+                                            </td>
+                                            <td class="px-4 py-3 whitespace-nowrap">1 week ago</td>
+                                            <td class="px-4 py-3 whitespace-nowrap">
+                                                <button class="text-blue-600 hover:text-blue-800 text-sm font-medium">View</button>
+                                                <button class="text-yellow-600 hover:text-yellow-800 text-sm font-medium ml-2">Edit</button>
+                                                <button class="text-green-600 hover:text-green-800 text-sm font-medium ml-2">Activate</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        <!-- Admin Profile -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Admin Profile</h3>
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">AM</div>
+                                <div>
+                                    <h4 class="font-semibold">Admin User</h4>
+                                    <p class="text-sm text-gray-600">System Administrator</p>
+                                    <p class="text-sm text-gray-600">Arogyamitra Platform</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Admin ID:</span>
+                                    <span class="font-medium">ADM2023001</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Role:</span>
+                                    <span class="font-medium">Super Admin</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Last Login:</span>
+                                    <span class="font-medium">Today, 09:24 AM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Permissions:</span>
+                                    <span class="font-medium">Full Access</span>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition duration-200">
+                                Edit Profile
+                            </button>
+                        </div>
+
+                        <!-- System Health -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">System Health</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Server Status</span>
+                                    <span class="font-bold text-green-600">Online</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Database</span>
+                                    <span class="font-bold text-green-600">Healthy</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">API Response</span>
+                                    <span class="font-bold text-green-600">128ms</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600">Uptime</span>
+                                    <span class="font-bold text-blue-600">99.8%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="dashboard-card">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Admin Actions</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="bg-blue-50 hover:bg-blue-100 text-blue-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-users text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Manage Users</span>
+                                </button>
+                                <button class="bg-green-50 hover:bg-green-100 text-green-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-user-md text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Professionals</span>
+                                </button>
+                                <button class="bg-purple-50 hover:bg-purple-100 text-purple-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-chart-bar text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Analytics</span>
+                                </button>
+                                <button class="bg-yellow-50 hover:bg-yellow-100 text-yellow-700 p-3 rounded-lg flex flex-col items-center justify-center transition duration-200">
+                                    <i class="fas fa-cog text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Settings</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('open');
+                });
+            }
+            
+            // Language selector toggle
+            const languageBtn = document.querySelector('.language-btn');
+            const languageDropdown = document.querySelector('.language-dropdown');
+            
+            if (languageBtn && languageDropdown) {
+                languageBtn.addEventListener('click', function() {
+                    languageDropdown.classList.toggle('show');
+                });
+                
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!languageBtn.contains(event.target) && !languageDropdown.contains(event.target)) {
+                        languageDropdown.classList.remove('show');
+                    }
+                });
+            }
+            
+            // User menu toggles for dashboards
+            const userMenuBtn = document.getElementById('user-menu-btn');
+            const userMenu = document.getElementById('user-menu');
+            
+            if (userMenuBtn && userMenu) {
+                userMenuBtn.addEventListener('click', function() {
+                    userMenu.classList.toggle('hidden');
+                });
+            }
+            
+            const professionalUserMenuBtn = document.getElementById('professional-user-menu-btn');
+            const professionalUserMenu = document.getElementById('professional-user-menu');
+            
+            if (professionalUserMenuBtn && professionalUserMenu) {
+                professionalUserMenuBtn.addEventListener('click', function() {
+                    professionalUserMenu.classList.toggle('hidden');
+                });
+            }
+            
+            const adminUserMenuBtn = document.getElementById('admin-user-menu-btn');
+            const adminUserMenu = document.getElementById('admin-user-menu');
+            
+            if (adminUserMenuBtn && adminUserMenu) {
+                adminUserMenuBtn.addEventListener('click', function() {
+                    adminUserMenu.classList.toggle('hidden');
+                });
+            }
+            
+            // Counter animation
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    
+                    const inc = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                
+                // Start counter when element is in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(counter);
+            });
+            
+            // Testimonial slider
+            const testimonialDots = document.querySelectorAll('.testimonial-dot');
+            const testimonials = document.querySelectorAll('.testimonial');
+            
+            testimonialDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = this.getAttribute('data-index');
+                    
+                    // Update active testimonial
+                    testimonials.forEach(testimonial => {
+                        testimonial.classList.remove('active');
+                    });
+                    testimonials[index].classList.add('active');
+                    
+                    // Update active dot
+                    testimonialDots.forEach(d => {
+                        d.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            
+            // Auto-advance testimonials
+            let currentTestimonial = 0;
+            setInterval(() => {
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                
+                testimonials.forEach(testimonial => {
+                    testimonial.classList.remove('active');
+                });
+                testimonials[currentTestimonial].classList.add('active');
+                
+                testimonialDots.forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                testimonialDots[currentTestimonial].classList.add('active');
+            }, 5000);
+            
+            // Simple login page functionality
+            const loginBtn = document.getElementById('login-btn');
+            const mobileLoginBtn = document.getElementById('mobile-login-btn');
+            const simpleLoginPage = document.getElementById('simple-login-page');
+            const backToLanding = document.getElementById('back-to-landing');
+            const simpleLoginForm = document.getElementById('simple-login-form');
+            const simpleLoginText = document.getElementById('simple-login-text');
+            const simpleLoginLoader = document.getElementById('simple-login-loader');
+            const simpleRegisterBtn = document.getElementById('simple-register-btn');
+            const simpleFormTitle = document.getElementById('simple-form-title');
+            
+            // Show login page
+            function showLoginPage() {
+                simpleLoginPage.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+            
+            // Hide login page
+            function hideLoginPage() {
+                simpleLoginPage.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            
+            if (loginBtn) {
+                loginBtn.addEventListener('click', showLoginPage);
+            }
+            
+            if (mobileLoginBtn) {
+                mobileLoginBtn.addEventListener('click', showLoginPage);
+            }
+            
+            if (backToLanding) {
+                backToLanding.addEventListener('click', hideLoginPage);
+            }
+            
+            // Toggle between login and register forms
+            if (simpleRegisterBtn) {
+                simpleRegisterBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (simpleFormTitle.innerText === 'Secure Login') {
+                        simpleFormTitle.innerText = 'Create Account';
+                        simpleRegisterBtn.innerText = 'Login Here';
+                        simpleLoginText.innerText = 'Register';
+                    } else {
+                        simpleFormTitle.innerText = 'Secure Login';
+                        simpleRegisterBtn.innerText = 'Register Here';
+                        simpleLoginText.innerText = 'Login';
+                    }
+                });
+            }
+            
+            // Handle login form submission
+            if (simpleLoginForm) {
+                simpleLoginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Show loading state
+                    simpleLoginText.classList.add('hidden');
+                    simpleLoginLoader.classList.remove('hidden');
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        // Hide loading state
+                        simpleLoginText.classList.remove('hidden');
+                        simpleLoginLoader.classList.add('hidden');
+                        
+                        // Get user type
+                        const userType = document.getElementById('simple-user-type').value;
+                        
+                        // Show appropriate dashboard based on user type
+                        hideLoginPage();
+                        
+                        if (userType === 'worker') {
+                            document.getElementById('migrant-dashboard').classList.remove('hidden');
+                            document.body.style.overflow = 'hidden';
+                        } else if (userType === 'health-professional') {
+                            document.getElementById('professional-dashboard').classList.remove('hidden');
+                            document.body.style.overflow = 'hidden';
+                        } else if (userType === 'admin') {
+                            document.getElementById('admin-dashboard').classList.remove('hidden');
+                            document.body.style.overflow = 'hidden';
+                        }
+                        
+                        // Show success message
+                        showToast('Login successful!', 'success');
+                    }, 1500);
+                });
+            }
+            
+            // Close dashboard when clicking outside of content area or close button
+            const dashboards = [
+                { element: document.getElementById('migrant-dashboard'), closeBtn: document.getElementById('migrant-dashboard-close') },
+                { element: document.getElementById('professional-dashboard'), closeBtn: document.getElementById('professional-dashboard-close') },
+                { element: document.getElementById('admin-dashboard'), closeBtn: document.getElementById('admin-dashboard-close') }
+            ];
+            
+            dashboards.forEach(dashboard => {
+                if (dashboard.element && dashboard.closeBtn) {
+                    // Close when clicking on the close button
+                    dashboard.closeBtn.addEventListener('click', function() {
+                        dashboard.element.classList.add('hidden');
+                        document.body.style.overflow = 'auto';
+                    });
+                    
+                    // Close when clicking outside the dashboard content
+                    dashboard.element.addEventListener('click', function(e) {
+                        if (e.target === dashboard.element) {
+                            dashboard.element.classList.add('hidden');
+                            document.body.style.overflow = 'auto';
+                        }
+                    });
+                }
+            });
+            
+            // Toast notification function
+            function showToast(message, type = 'info') {
+                const toast = document.getElementById('toast');
+                const toastIcon = document.getElementById('toast-icon');
+                const toastMessage = document.getElementById('toast-message');
+                
+                // Set message and type
+                toastMessage.innerText = message;
+                toast.className = 'toast ' + type;
+                
+                // Set icon based on type
+                if (type === 'success') {
+                    toastIcon.className = 'fas fa-check-circle mr-2';
+                } else if (type === 'error') {
+                    toastIcon.className = 'fas fa-exclamation-circle mr-2';
+                } else {
+                    toastIcon.className = 'fas fa-info-circle mr-2';
+                }
+                
+                // Show toast
+                toast.classList.remove('hidden');
+                toast.classList.add('show');
+                
+                // Hide after 3 seconds
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => {
+                        toast.classList.add('hidden');
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Close mobile menu if open
+                        if (mobileMenu.classList.contains('open')) {
+                            mobileMenu.classList.remove('open');
+                        }
+                        
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Add functionality to Get Started buttons
+            document.querySelectorAll('.btn-primary').forEach(button => {
+                if (button.textContent.includes('Get Started')) {
+                    button.addEventListener('click', showLoginPage);
+                }
+            });
+            
+            // Theme Toggle Functionality
+            function initializeThemeToggle() {
+                const themeToggles = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile, #theme-toggle-dashboard, #theme-toggle-dashboard-professional, #theme-toggle-dashboard-admin');
+                const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+                
+                // Get stored theme preference or use system preference
+                const storedTheme = localStorage.getItem('theme');
+                let currentTheme = storedTheme || (prefersDarkScheme.matches ? 'dark' : 'light');
+                
+                // Apply theme
+                function applyTheme(theme) {
+                    if (theme === 'dark') {
+                        document.body.classList.add('dark-theme');
+                        themeToggles.forEach(toggle => {
+                            if (toggle) toggle.checked = true;
+                        });
+                    } else {
+                        document.body.classList.remove('dark-theme');
+                        themeToggles.forEach(toggle => {
+                            if (toggle) toggle.checked = false;
+                        });
+                    }
+                    localStorage.setItem('theme', theme);
+                }
+                
+                // Initialize theme
+                applyTheme(currentTheme);
+                
+                // Add event listeners to all theme toggles
+                themeToggles.forEach(toggle => {
+                    if (toggle) {
+                        toggle.addEventListener('change', function() {
+                            currentTheme = this.checked ? 'dark' : 'light';
+                            applyTheme(currentTheme);
+                        });
+                    }
+                });
+                
+                // Listen for system theme changes
+                prefersDarkScheme.addEventListener('change', e => {
+                    if (!localStorage.getItem('theme')) {
+                        currentTheme = e.matches ? 'dark' : 'light';
+                        applyTheme(currentTheme);
+                    }
+                });
+            }
+            
+            // Initialize theme toggle
+            initializeThemeToggle();
+            
+            // Scroll progress indicator
+            function initializeScrollProgress() {
+                const scrollProgress = document.querySelector('.scroll-progress');
+                
+                window.addEventListener('scroll', function() {
+                    const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrolled = (window.scrollY / windowHeight) * 100;
+                    scrollProgress.style.width = scrolled + '%';
+                });
+            }
+            
+            initializeScrollProgress();
+            
+            // Floating Action Button (Back to top)
+            function initializeFAB() {
+                const fab = document.getElementById('fab');
+                
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        fab.style.display = 'flex';
+                    } else {
+                        fab.style.display = 'none';
+                    }
+                });
+                
+                fab.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+            
+            initializeFAB();
+            
+            // Navbar scroll effect
+            function initializeNavbarScroll() {
+                const navbar = document.querySelector('nav');
+                
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                });
+            }
+            
+            initializeNavbarScroll();
+            
+            // Enhanced interactive cards
+            function initializeInteractiveCards() {
+                const interactiveCards = document.querySelectorAll('.interactive-card');
+                
+                interactiveCards.forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-5px) scale(1.02)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    });
+                });
+            }
+            
+            initializeInteractiveCards();
+            
+            // Logout functionality
+            function initializeLogout() {
+                const logoutModal = document.getElementById('logout-modal');
+                const logoutConfirm = document.getElementById('logout-confirm');
+                const logoutCancel = document.getElementById('logout-cancel');
+                const logoutOptions = document.querySelectorAll('.logout-option');
+                
+                // Show logout modal
+                logoutOptions.forEach(option => {
+                    option.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        logoutModal.style.display = 'flex';
+                    });
+                });
+                
+                // Hide logout modal
+                logoutCancel.addEventListener('click', function() {
+                    logoutModal.style.display = 'none';
+                });
+                
+                // Confirm logout
+                logoutConfirm.addEventListener('click', function() {
+                    // Hide all dashboards
+                    dashboards.forEach(dashboard => {
+                        if (dashboard.element) {
+                            dashboard.element.classList.add('hidden');
+                        }
+                    });
+                    
+                    // Show login page
+                    showLoginPage();
+                    
+                    // Hide logout modal
+                    logoutModal.style.display = 'none';
+                    
+                    // Show success message
+                    showToast('Logged out successfully!', 'success');
+                    
+                    // Reset body overflow
+                    document.body.style.overflow = 'auto';
+                });
+                
+                // Close modal when clicking outside
+                logoutModal.addEventListener('click', function(e) {
+                    if (e.target === logoutModal) {
+                        logoutModal.style.display = 'none';
+                    }
+                });
+            }
+            
+            initializeLogout();
+        });
+    </script>
+</body>
+</html>
